@@ -1,0 +1,116 @@
+WEBDIGEST AI — HOW TO RUN LOCALLY
+================================
+
+These instructions are for Windows PowerShell. Keep your Gemini API key in the private .env.local file. Never paste it into this text file, source code, GitHub, or a browser page.
+
+WHAT YOU NEED
+-------------
+- Docker Desktop running PostgreSQL
+- Node.js and npm
+- Python
+- Your Gemini API key (optional, but needed for Gemini-generated summaries and answers)
+
+
+FIRST-TIME SETUP
+----------------
+
+1. Open Docker Desktop and wait until it says Docker is running.
+
+2. Open PowerShell and go to the project folder:
+
+   cd "E:\Projects\Webdigest AI"
+
+3. Create the local environment file if it does not exist yet:
+
+   if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
+
+4. Open .env.local in Notepad:
+
+   notepad .env.local
+
+   Set or check these values. Replace PASTE_YOUR_KEY_HERE with your own key.
+
+   DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/webdigest
+   PYTHON_AI_SERVICE_URL=http://127.0.0.1:8001
+   GEMINI_API_KEY=PASTE_YOUR_KEY_HERE
+   GEMINI_MODEL=gemini-4-hydrogen
+
+   Save the file and close Notepad. Do not include quote marks around the key.
+
+5. Start PostgreSQL.
+
+   If you have already created the container before, run:
+
+   docker start webdigest-postgres
+
+   If Docker says the container does not exist, create it once with:
+
+   docker run -d --name webdigest-postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=webdigest -p 5432:5432 -v webdigest-pgdata:/var/lib/postgresql/data postgres:16
+
+   The named volume webdigest-pgdata keeps your database data when you stop the container.
+
+6. Install the JavaScript packages (usually needed only the first time or after package.json changes):
+
+   npm install
+
+7. Create or update the database tables (needed the first time, and after schema changes):
+
+   npm run db:push
+
+8. Create the Python environment and install its packages (usually needed only the first time or after ai_service/requirements.txt changes):
+
+   python -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r ai_service\requirements.txt
+
+
+START THE APP
+-------------
+
+Keep Docker Desktop open. Use two PowerShell windows for the app services.
+
+Terminal 1 — start the Python service:
+
+   cd "E:\Projects\Webdigest AI"
+   .\.venv\Scripts\python.exe -m uvicorn main:app --app-dir ai_service --host 127.0.0.1 --port 8001
+
+Leave this window running. The Python service reads GEMINI_API_KEY from .env.local.
+
+Terminal 2 — start the Next.js app:
+
+   cd "E:\Projects\Webdigest AI"
+   npm run dev
+
+Leave this window running, then open this address in your browser:
+
+   http://localhost:3000
+
+Use the app normally. Digest a sample article or paste a public article URL. With the key configured, the app can use Gemini through the Python LangChain service. If Gemini is unavailable, the local fallback can still summarize and answer questions.
+
+
+STOP THE APP SAFELY
+-------------------
+
+1. In Terminal 2, press Ctrl+C to stop Next.js.
+2. In Terminal 1, press Ctrl+C to stop the Python service.
+3. In any PowerShell window, stop PostgreSQL:
+
+   docker stop webdigest-postgres
+
+Stopping the container does not delete the saved database volume. Next time, start Docker Desktop and run docker start webdigest-postgres.
+
+To also quit Docker Desktop, use its tray icon and choose Quit Docker Desktop. You do not need to remove the container or volume.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+
+- Gemini does not respond: check GEMINI_API_KEY in .env.local, then stop and restart both the Python service and Next.js.
+- Database connection error: make sure Docker Desktop is running, then run docker start webdigest-postgres.
+- Port 3000 is busy: stop the other app using that port or accept the alternate port shown by npm run dev.
+- Port 5432 is busy: another PostgreSQL service may already be using it. Stop that service or update DATABASE_URL and the Docker port mapping together.
+- First run only: if node_modules or .venv is missing, repeat the corresponding install steps above.
+
+SECURITY REMINDER
+-----------------
+
+Keep .env.local private. It contains your API key and is ignored by .gitignore. Do not upload it to GitHub or share screenshots that show the key.
