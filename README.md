@@ -16,9 +16,10 @@ Suggested files: dashboard.png, digest-view.png, cited-answer.png, evaluation.pn
 ![WebDigest AI dashboard](docs/images/dashboard.png)
 -->
 
-> **Product preview:** Screenshots and the walkthrough video will be added here.
 ## Product screenshots
 
+![WebDigest AI dashboard](docs/images/dashboard.png)
+![WebDigest AI dashboard](docs/images/dashboard.png)
 ![WebDigest AI dashboard](docs/images/dashboard.png)
 > See the comments in this file for exact image paths and embed syntax.
 
