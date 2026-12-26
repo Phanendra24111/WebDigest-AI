@@ -289,42 +289,16 @@ Add `GEMINI_API_KEY` to `.env.local` to enable Gemini-backed summaries and answe
 | `/api/eval` | `GET`, `POST` | List or create evaluation runs |
 | `/api/health` | `GET` | Check PostgreSQL connectivity |
 
-## Product media: where to add it
-
-### Screenshots
-
-Save clean, cropped screenshots in `docs/images/`. Good first images for a portfolio repository:
-
-1. `docs/images/dashboard.png` — dashboard and digest form
-2. `docs/images/digest-view.png` — summary, source, and signal view
-3. `docs/images/cited-answer.png` — question and clickable citations
-4. `docs/images/evaluation.png` — retrieval comparison and metrics
-
-After adding an image, enable the matching Markdown line in the **Product preview** comments near the top. For example:
 
 ```markdown
 ![WebDigest AI dashboard](docs/images/dashboard.png)
 ```
 
-### Video
-
-The simplest option is to upload the walkthrough to YouTube or Loom and link it from this README. For a more visual link, save a thumbnail to `docs/images/demo-thumbnail.png` and link the image to the video:
 
 ```markdown
 [![Watch the WebDigest AI walkthrough](docs/images/demo-thumbnail.png)](YOUR_VIDEO_URL)
 ```
 
-The `docs/videos/` folder is available for a small downloadable MP4, but a video link plus thumbnail keeps the GitHub repository lighter.
-
-## Before a public multi-user launch
-
-This project is currently suitable for a local portfolio demo. The API routes do not yet authenticate users or apply rate limits, and `/api/reset` deletes all saved data. A public multi-user version needs authentication, per-user data separation, rate limiting, and protection for destructive actions.
-
-## Resume-ready summary
-
-- Built a Next.js and Python article digestion app using Beautiful Soup 4, LangChain `WebBaseLoader`, and Gemini-powered structured summaries.
-- Implemented RAG-based Q&A with hybrid BM25 and TF-IDF retrieval, cited answers, and a local extractive fallback.
-- Created a research library and evaluation dashboard reporting Hit@k, MRR, latency, groundedness, and citation precision.
 
 ## Author
 
