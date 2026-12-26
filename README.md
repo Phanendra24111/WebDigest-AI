@@ -20,8 +20,7 @@ Suggested files: dashboard.png, digest-view.png, cited-answer.png, evaluation.pn
 
 ![WebDigest AI dashboard](docs/images/dashboard.png)
 ![WebDigest AI dashboard](docs/images/document.png)
-![WebDigest AI dashboard](docs/images/insight.png)
-> See the comments in this file for exact image paths and embed syntax.
+![WebDigest AI dashboard](docs/images/recall.png)
 
 ## Why I built it
 
