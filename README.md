@@ -20,7 +20,7 @@ Suggested files: dashboard.png, digest-view.png, cited-answer.png, evaluation.pn
 
 ![WebDigest AI dashboard](docs/images/dashboard.png)
 ![WebDigest AI dashboard](docs/images/document.png)
-![WebDigest AI dashboard](docs/images/recall.png)
+![WebDigest AI dashboard](docs/images/dashboard_history.png)
 
 ## Why I built it
 
